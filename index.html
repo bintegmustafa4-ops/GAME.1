@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Runner Adventure - Subway Surfers Style Game</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="gameContainer">
+        <!-- Main Menu -->
+        <div id="mainMenu" class="menu-screen">
+            <div class="menu-content">
+                <h1 class="game-title">🏃‍♂️ RUNNER ADVENTURE</h1>
+                <div class="menu-buttons">
+                    <button id="startGameBtn" class="menu-btn primary">Start Game</button>
+                    <button id="difficultyBtn" class="menu-btn secondary">Difficulty: <span id="currentDifficulty">Easy</span></button>
+                    <button id="characterBtn" class="menu-btn secondary">Character: <span id="currentCharacter">Robot</span></button>
+                    <button id="guideBtn" class="menu-btn secondary">How to Play</button>
+                    <button id="highScoresBtn" class="menu-btn secondary">High Scores</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Difficulty Selection -->
+        <div id="difficultyMenu" class="menu-screen hidden">
+            <div class="menu-content">
+                <h2>Select Difficulty</h2>
+                <div class="difficulty-options">
+                    <button class="difficulty-btn" data-difficulty="easy">
+                        <h3>Easy</h3>
+                        <p>Slower obstacles, more coins</p>
+                    </button>
+                    <button class="difficulty-btn" data-difficulty="medium">
+                        <h3>Medium</h3>
+                        <p>Balanced gameplay</p>
+                    </button>
+                    <button class="difficulty-btn" data-difficulty="hard">
+                        <h3>Hard</h3>
+                        <p>Fast obstacles, challenging</p>
+                    </button>
+                </div>
+                <button id="backToMainBtn" class="menu-btn secondary">Back to Menu</button>
+            </div>
+        </div>
+
+        <!-- Character Selection -->
+        <div id="characterMenu" class="menu-screen hidden">
+            <div class="menu-content character-content">
+                <h2>Select Character</h2>
+                <div class="character-grid">
+                    <button class="character-btn" data-character="1">
+                        <div class="character-preview" id="preview-1"></div>
+                        <h3>Superhero</h3>
+                        <p>Classic hero with cape</p>
+                    </button>
+                    <button class="character-btn" data-character="2">
+                        <div class="character-preview" id="preview-2"></div>
+                        <h3>Robot</h3>
+                        <p>Futuristic android</p>
+                    </button>
+                    <button class="character-btn" data-character="3">
+                        <div class="character-preview" id="preview-3"></div>
+                        <h3>Cartoon</h3>
+                        <p>Cute animated character</p>
+                    </button>
+                    <button class="character-btn" data-character="4">
+                        <div class="character-preview" id="preview-4"></div>
+                        <h3>Space Explorer</h3>
+                        <p>Astronaut adventurer</p>
+                    </button>
+                    <button class="character-btn" data-character="5">
+                        <div class="character-preview" id="preview-5"></div>
+                        <h3>Ninja</h3>
+                        <p>Stealth warrior</p>
+                    </button>
+                    <button class="character-btn" data-character="6">
+                        <div class="character-preview" id="preview-6"></div>
+                        <h3>Wizard</h3>
+                        <p>Magic spellcaster</p>
+                    </button>
+                    <button class="character-btn" data-character="7">
+                        <div class="character-preview" id="preview-7"></div>
+                        <h3>Knight</h3>
+                        <p>Medieval warrior</p>
+                    </button>
+                    <button class="character-btn" data-character="8">
+                        <div class="character-preview" id="preview-8"></div>
+                        <h3>Alien</h3>
+                        <p>Space visitor</p>
+                    </button>
+                    <button class="character-btn" data-character="9">
+                        <div class="character-preview" id="preview-9"></div>
+                        <h3>Zombie</h3>
+                        <p>Undead runner</p>
+                    </button>
+                    <button class="character-btn" data-character="10">
+                        <div class="character-preview" id="preview-10"></div>
+                        <h3>Ghost</h3>
+                        <p>Spooky spirit</p>
+                    </button>
+                    <button class="character-btn" data-character="11">
+                        <div class="character-preview" id="preview-11"></div>
+                        <h3>Vampire</h3>
+                        <p>Dark night hunter</p>
+                    </button>
+                    <button class="character-btn" data-character="12">
+                        <div class="character-preview" id="preview-12"></div>
+                        <h3>Cyborg</h3>
+                        <p>Half human, half machine</p>
+                    </button>
+                    <button class="character-btn" data-character="13">
+                        <div class="character-preview" id="preview-13"></div>
+                        <h3>Dragon</h3>
+                        <p>Fire-breathing beast</p>
+                    </button>
+                    <button class="character-btn" data-character="14">
+                        <div class="character-preview" id="preview-14"></div>
+                        <h3>Unicorn</h3>
+                        <p>Magical horned horse</p>
+                    </button>
+                    <button class="character-btn" data-character="15">
+                        <div class="character-preview" id="preview-15"></div>
+                        <h3>Pirate</h3>
+                        <p>Sea-faring adventurer</p>
+                    </button>
+                </div>
+                <button id="backToMainFromCharacterBtn" class="menu-btn secondary">Back to Menu</button>
+            </div>
+        </div>
+
+        <!-- User Guide -->
+        <div id="guideMenu" class="menu-screen hidden">
+            <div class="menu-content guide-content">
+                <h2>How to Play</h2>
+                <div class="guide-section">
+                    <h3>🎮 Controls</h3>
+                    <ul>
+                        <li><strong>Arrow Keys:</strong> Move left/right</li>
+                        <li><strong>Spacebar:</strong> Jump</li>
+                        <li><strong>Down Arrow:</strong> Slide</li>
+                    </ul>
+                </div>
+                <div class="guide-section">
+                    <h3>🎯 Objectives</h3>
+                    <ul>
+                        <li>Collect delicious candies to earn points</li>
+                        <li>Avoid obstacles (rocks, barriers)</li>
+                        <li>Survive as long as possible</li>
+                        <li>Beat your high score!</li>
+                    </ul>
+                </div>
+                <div class="guide-section">
+                    <h3>🏆 Scoring</h3>
+                    <ul>
+                        <li>Candies: +10 points each</li>
+                        <li>Distance: +1 point per kilometer</li>
+                        <li>Combo bonus for consecutive candies</li>
+                    </ul>
+                </div>
+                <div class="guide-section">
+                    <h3>⚡ Difficulty Levels</h3>
+                    <ul>
+                        <li><strong>Easy:</strong> Slower obstacles, more candies</li>
+                        <li><strong>Medium:</strong> Balanced speed and challenge</li>
+                        <li><strong>Hard:</strong> Fast obstacles, fewer candies</li>
+                    </ul>
+                </div>
+                <button id="backToMainFromGuideBtn" class="menu-btn primary">Got it!</button>
+            </div>
+        </div>
+
+        <!-- High Scores -->
+        <div id="highScoresMenu" class="menu-screen hidden">
+            <div class="menu-content">
+                <h2>High Scores</h2>
+                <div id="highScoresList"></div>
+                <button id="backToMainFromScoresBtn" class="menu-btn primary">Back to Menu</button>
+            </div>
+        </div>
+
+        <!-- Game Canvas -->
+        <canvas id="gameCanvas" class="hidden"></canvas>
+
+        <!-- Game UI -->
+        <div id="gameUI" class="hidden">
+            <div class="hud">
+                <div class="score-display">
+                    <span>Score: <span id="score">0</span></span>
+                    <span>Distance: <span id="distance">0</span>km</span>
+                </div>
+                <div class="lives-display">
+                    <span>Lives: <span id="lives">3</span></span>
+                </div>
+            </div>
+            <button id="pauseBtn" class="pause-btn">⏸️</button>
+        </div>
+
+        <!-- Pause Menu -->
+        <div id="pauseMenu" class="menu-screen hidden">
+            <div class="menu-content">
+                <h2>Game Paused</h2>
+                <div class="pause-buttons">
+                    <button id="resumeBtn" class="menu-btn primary">Resume</button>
+                    <button id="restartBtn" class="menu-btn secondary">Restart</button>
+                    <button id="quitBtn" class="menu-btn secondary">Quit to Menu</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameOverMenu" class="menu-screen hidden">
+            <div class="menu-content">
+                <h2>Game Over!</h2>
+                <div class="final-stats">
+                    <p>Final Score: <span id="finalScore">0</span></p>
+                    <p>Distance: <span id="finalDistance">0</span>km</p>
+                    <p>Candies Collected: <span id="finalCoins">0</span></p>
+                </div>
+                <div class="game-over-buttons">
+                    <button id="playAgainBtn" class="menu-btn primary">Play Again</button>
+                    <button id="mainMenuBtn" class="menu-btn secondary">Main Menu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
